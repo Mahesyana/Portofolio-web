@@ -47,7 +47,7 @@ export default function Home() {
           </div>
 
           <h1 className="hero-title">
-            Halo, Saya <span className="hero-highlight">Mahesyana</span>.
+            Halo, Saya <span className="hero-highlight"> Dwi K Mahesyana</span>.
           </h1>
 
           <p className="hero-description">

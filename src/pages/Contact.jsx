@@ -45,7 +45,6 @@ export default function Contact() {
               <span className="contact-item-value">linkedin.com/in/mahesyana</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <span style={{ fontSize: '0.6875rem', color: '#10b981', fontWeight: 600 }}>Aktif</span>
               <span style={{ fontSize: '0.75rem', opacity: 0.5 }}>➔</span>
             </div>
           </a>
@@ -59,9 +58,17 @@ export default function Contact() {
             <span style={{ fontSize: '0.75rem', opacity: 0.5 }}>➔</span>
           </a>
 
-          <div style={{ textAlign: 'center', paddingTop: '0.5rem', fontSize: '0.6875rem', color: 'var(--text-muted)' }}>
-            🔒 Sesuai ketentuan privasi sekolah: Tidak mencantumkan nomor telepon, NIK, dan alamat rumah.
-          </div>
+          {/* Row 4: Instagram */}
+          <a href="https://www.instagram.com/dwik_mahesaaa/" target="_blank" rel="noopener noreferrer" className="contact-item-row">
+            <div className="contact-item-left">
+              <span className="contact-item-label">Instagram</span>
+              <span className="contact-item-value">@dwik_mahesaaa</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <span className="contact-ig-badge">📸</span>
+              <span style={{ fontSize: '0.75rem', opacity: 0.5 }}>➔</span>
+            </div>
+          </a>
         </div>
 
       </div>

@@ -10,7 +10,9 @@ export default function Skills() {
       </div>
 
       <div className="skills-grid">
-        
+
+        {/* BARIS 1 — Skill 1: Bahasa Pemrograman Web | Skill 2: Modern Web Stack */}
+
         {/* KATEGORI 1: BAHASA PEMROGRAMAN WEB (DIKUASAI) */}
         <div className="app-card skill-category-card">
           <div className="skill-category-header">
@@ -25,7 +27,7 @@ export default function Skills() {
           </div>
         </div>
 
-        {/* KATEGORI 2: MODERN FRONTEND (SEDANG DIPELAJARI AKTIF DI PROYEK INI) */}
+        {/* KATEGORI 2: MODERN FRONTEND (SEDANG DIPELAJARI) */}
         <div className="app-card skill-category-card">
           <div className="skill-category-header">
             <span>⚛️ Modern Web Stack</span>
@@ -39,7 +41,9 @@ export default function Skills() {
           </div>
         </div>
 
-        {/* KATEGORI 3: BROWSER APIS & FITUR LANJUTAN (SEDANG DIPELAJARI DARI SAGARAS TIERLIST) */}
+        {/* BARIS 2 — Skill 3: Browser APIs | Word + Spreadsheet */}
+
+        {/* KATEGORI 3: BROWSER APIS & FITUR LANJUTAN */}
         <div className="app-card skill-category-card">
           <div className="skill-category-header">
             <span>💾 Browser APIs &amp; Data Logic</span>
@@ -53,8 +57,55 @@ export default function Skills() {
           </div>
         </div>
 
-        {/* KATEGORI 4: TOOLS & WORKFLOW */}
+        {/* KATEGORI 4: WORD & SPREADSHEET — setengah lebar, sejajar Skill 3 */}
         <div className="app-card skill-category-card">
+          <div className="skill-category-header">
+            <span>📄 Office &amp; Produktivitas</span>
+          </div>
+          <div className="skill-items-list">
+            <div className="skill-item-row">
+              <div className="skill-item-info">
+                <span className="skill-item-name">Microsoft Word</span>
+                <span className="skill-item-desc">Membuat dan memformat dokumen, laporan, serta dokumen akademik dengan fitur dasar hingga menengah.</span>
+              </div>
+              <span className="skill-level-tag level-intermediate">Intermediate</span>
+            </div>
+            <div className="skill-item-row">
+              <div className="skill-item-info">
+                <span className="skill-item-name">Spreadsheet Management</span>
+                <span className="skill-item-desc">Mengelola data, formula dasar, dan tabel sederhana di Excel / Google Sheets.</span>
+              </div>
+              <span className="skill-level-tag level-basic">Basic</span>
+            </div>
+          </div>
+        </div>
+
+        {/* BARIS 3 — AI Utilization: full width */}
+
+        {/* KATEGORI 5: AI UTILIZATION — span 2 kolom penuh */}
+        <div className="app-card skill-category-card skill-card-full">
+          <div className="skill-category-header">
+            <span>🤖 AI Utilization</span>
+            <span className="skill-level-tag level-intermediate" style={{ padding: '0.15rem 0.6rem' }}>Intermediate</span>
+          </div>
+          <div className="skill-ai-body">
+            <p className="skill-ai-desc">
+              Memanfaatkan AI generatif seperti <strong>ChatGPT</strong> dan <strong>Google Antigravity</strong> (AI IDE) untuk riset, perencanaan proyek, pembuatan konten, dan debugging kode. Mampu menyusun prompt yang efektif dan menginterpretasikan output secara kritis sesuai kebutuhan.
+            </p>
+            <div className="skill-pills-list" style={{ marginTop: '0.75rem' }}>
+              <span className="skill-pill">ChatGPT (OpenAI)</span>
+              <span className="skill-pill">Google Antigravity (AI IDE)</span>
+              <span className="skill-pill">Prompt Engineering Dasar</span>
+              <span className="skill-pill">AI-assisted Writing</span>
+              <span className="skill-pill">AI-assisted Debugging</span>
+            </div>
+          </div>
+        </div>
+
+        {/* BARIS 4 — Tools: full width */}
+
+        {/* KATEGORI 6: TOOLS & WORKFLOW — span 2 kolom penuh */}
+        <div className="app-card skill-category-card skill-card-full">
           <div className="skill-category-header">
             <span>🛠️ Tools &amp; Development Workflow</span>
             <span className="skill-status-tag tag-tools">Alat Kerja</span>
@@ -64,6 +115,7 @@ export default function Skills() {
             <span className="skill-pill">Google Antigravity</span>
             <span className="skill-pill">VS Code &amp; Live Server</span>
             <span className="skill-pill">Vercel Deployment</span>
+            <span className="skill-pill">ChatGPT</span>
           </div>
         </div>
 
@@ -76,7 +128,7 @@ export default function Skills() {
           <h4>Komitmen Integritas Akademik &amp; Pemahaman Mandiri</h4>
         </div>
         <p>
-          Pengelompokan keahlian di atas disusun secara objektif dan jujur untuk keperluan evaluasi guru penguji. Kategori <strong>Sedang Dipelajari</strong> mencerminkan teknologi dan API browser yang dieksplorasi melalui bantuan AI (Claude &amp; ChatGPT) pada proyek portofolio, di mana saya masih mendalami pemahaman kodenya secara bertahap dan tidak mengklaimnya sebagai keahlian mandiri sebelum diuji secara tuntas.
+          Pengelompokan keahlian di atas disusun secara objektif dan jujur untuk keperluan evaluasi guru penguji. Kategori <strong>Sedang Dipelajari</strong> mencerminkan teknologi dan API browser yang dieksplorasi melalui bantuan AI (<strong>ChatGPT</strong> &amp; <strong>Google Antigravity</strong>) pada proyek portofolio, di mana saya masih mendalami pemahaman kodenya secara bertahap dan tidak mengklaimnya sebagai keahlian mandiri sebelum diuji secara tuntas.
         </p>
       </div>
 

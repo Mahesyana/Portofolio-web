@@ -2279,3 +2279,23 @@
   color: var(--text-body);
   margin: 0;
 }
+
+/* Tool Pills & Inline SVG Icons */
+.tool-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tool-icons-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.tool-icon-svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+  display: block;
+}

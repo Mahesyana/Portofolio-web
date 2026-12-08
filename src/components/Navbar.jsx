@@ -4,7 +4,7 @@ import './Navbar.css';
 
 export default function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [isDark, setIsDark] = useState(true); // Default Night Mode sesuai kesepakatan
+  const [isDark, setIsDark] = useState(false); 
 
    // Mengatur atribut tema di tag <html> untuk Night Mode
   useEffect(() => {

@@ -21,8 +21,7 @@ export default function Contact() {
         </div>
 
         <div className="app-card contact-card-box">
-          
-          {/* Row 1: Email Publik dengan Fitur Salin Cepat & Buka Mailto Langsung */}
+
           <div className="contact-item-row">
             <div className="contact-item-left">
               <span className="contact-item-label">Email Publik</span>
@@ -38,7 +37,6 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Row 2: LinkedIn (Tersambung & Terverifikasi) */}
           <a href="https://www.linkedin.com/in/i-gusti-made-dwi-k-mahesyana-370578447/" target="_blank" rel="noopener noreferrer" className="contact-item-row">
             <div className="contact-item-left">
               <span className="contact-item-label">LinkedIn</span>
@@ -49,7 +47,6 @@ export default function Contact() {
             </div>
           </a>
 
-          {/* Row 3: GitHub */}
           <a href="https://github.com/Mahesyana" target="_blank" rel="noopener noreferrer" className="contact-item-row">
             <div className="contact-item-left">
               <span className="contact-item-label">GitHub</span>
@@ -58,7 +55,6 @@ export default function Contact() {
             <span style={{ fontSize: '0.75rem', opacity: 0.5 }}>➔</span>
           </a>
 
-          {/* Row 4: Instagram */}
           <a href="https://www.instagram.com/dwik_mahesaaa/" target="_blank" rel="noopener noreferrer" className="contact-item-row">
             <div className="contact-item-left">
               <span className="contact-item-label">Instagram</span>

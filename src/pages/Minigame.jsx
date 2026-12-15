@@ -11,8 +11,7 @@ export default function Minigame() {
       </div>
 
       <div className="minigame-hub-grid">
-        
-        {/* Game 1: Flag Quiz (Fitur Wajib Utama Aktif) */}
+
         <div className="app-card minigame-featured-card">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
@@ -25,7 +24,7 @@ export default function Minigame() {
             <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '0.5rem' }}>
               Flag Quiz (Tebak Bendera)
             </h3>
-            
+
             <p className="project-desc">
               Kuis interaktif menebak bendera negara dalam 5 ronde acak dari dataset 10 bendera lokal. Dilengkapi umpan balik jawaban seketika dan pencegahan spam klik ganda.
             </p>
@@ -44,7 +43,6 @@ export default function Minigame() {
           </div>
         </div>
 
-        {/* Game 2: Programming Language Tier List (Fitur Interaktif 2) */}
         <div className="app-card minigame-secondary-card">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>

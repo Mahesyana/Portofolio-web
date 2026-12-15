@@ -5,7 +5,7 @@ import { INITIAL_LANGUAGES, TIER_CONFIG } from '../data/tierListData';
 import '../styles/pages.css';
 
 export default function TierList() {
-  // State susunan tier: bagus, biasa, kurang, dan pool (belum ditempatkan)
+
   const [tiers, setTiers] = useState({
     bagus: [],
     biasa: [],
@@ -13,13 +13,10 @@ export default function TierList() {
     pool: [...INITIAL_LANGUAGES]
   });
 
-  // State untuk item yang sedang ditarik (Drag & Drop)
   const [draggedItem, setDraggedItem] = useState(null);
 
-  // State untuk menu aksi cepat (Quick Move) di layar HP
-  const [activeItemMenu, setActiveItemMenu] = useState(null); // { lang, currentTierId }
+  const [activeItemMenu, setActiveItemMenu] = useState(null);
 
-  // Mengunci scroll halaman dan menutup modal dengan Escape saat menu aksi cepat terbuka
   useEffect(() => {
     if (!activeItemMenu) return;
 
@@ -46,14 +43,13 @@ export default function TierList() {
     };
   }, [activeItemMenu]);
 
-  // 1. Memindahkan bahasa dari satu tier ke tier tujuan
   const moveLanguage = (lang, fromTierId, toTierId) => {
     if (fromTierId === toTierId) return;
 
     setTiers((prev) => {
-      // Hapus dari tier asal
+
       const updatedFrom = prev[fromTierId].filter((item) => item.id !== lang.id);
-      // Tambahkan ke tier tujuan
+
       const updatedTo = [...prev[toTierId], lang];
 
       return {
@@ -66,14 +62,13 @@ export default function TierList() {
     setActiveItemMenu(null);
   };
 
-  // 2. Handler HTML5 Drag & Drop
   const handleDragStart = (e, lang, sourceTierId) => {
     setDraggedItem({ lang, sourceTierId });
     e.dataTransfer.setData('text/plain', JSON.stringify({ langId: lang.id, sourceTierId }));
   };
 
   const handleDragOver = (e) => {
-    e.preventDefault(); // Wajib agar dropzone menerima drop
+    e.preventDefault();
   };
 
   const handleDrop = (e, targetTierId) => {
@@ -84,7 +79,6 @@ export default function TierList() {
     setDraggedItem(null);
   };
 
-  // 3. Reset Semua Bahasa Kembali ke Pool
   const handleReset = () => {
     setTiers({
       bagus: [],
@@ -97,8 +91,7 @@ export default function TierList() {
 
   return (
     <div className="container tierlist-container">
-      
-      {/* Header Halaman */}
+
       <div className="page-header" style={{ textAlign: 'center', maxWidth: '38rem', margin: '0 auto 1.5rem' }}>
         <div className="page-eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
           <span>📊</span> FITUR INTERAKTIF TAMBAHAN
@@ -111,7 +104,6 @@ export default function TierList() {
         </p>
       </div>
 
-      {/* Kotak Petunjuk Interaksi */}
       <div className="tier-help-card app-card">
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.85rem' }}>
           <span style={{ fontSize: '1.25rem' }}>💡</span>
@@ -121,32 +113,30 @@ export default function TierList() {
         </div>
       </div>
 
-      {/* Arena 3 Baris Tier */}
       <div className="tier-board">
         {TIER_CONFIG.map((tier) => {
           const itemsInTier = tiers[tier.id];
 
           return (
-            <div 
-              key={tier.id} 
+            <div
+              key={tier.id}
               className="tier-row app-card"
               onDragOver={handleDragOver}
               onDrop={(e) => handleDrop(e, tier.id)}
             >
-              {/* Label Tier Kiri */}
-              <div 
+
+              <div
                 className="tier-label-box"
-                style={{ 
-                  backgroundColor: tier.bgColor, 
+                style={{
+                  backgroundColor: tier.bgColor,
                   borderColor: tier.borderColor,
-                  color: tier.textColor 
+                  color: tier.textColor
                 }}
               >
                 <span className="tier-label-title">{tier.label}</span>
                 <span className="tier-count-badge">{itemsInTier.length}</span>
               </div>
 
-              {/* Area Wadah Dropzone */}
               <div className="tier-dropzone">
                 {itemsInTier.length === 0 ? (
                   <div className="tier-placeholder-text">
@@ -176,8 +166,7 @@ export default function TierList() {
         })}
       </div>
 
-      {/* Pool Area: Bahasa yang Belum Ditempatkan */}
-      <div 
+      <div
         className="tier-pool-section app-card"
         onDragOver={handleDragOver}
         onDrop={(e) => handleDrop(e, 'pool')}
@@ -220,7 +209,6 @@ export default function TierList() {
         </div>
       </div>
 
-      {/* Baris Tombol Aksi Bawah */}
       <div className="tier-bottom-actions">
         <button onClick={handleReset} className="btn-primary" style={{ padding: '0.75rem 1.5rem' }}>
           Reset Susunan ↺
@@ -230,9 +218,6 @@ export default function TierList() {
         </Link>
       </div>
 
-      {/* ============================================================== */}
-      {/* MODAL / MENU AKSI CEPAT (QUICK MOVE) RAMAH LAYAR HP & KLIK     */}
-      {/* ============================================================== */}
       {activeItemMenu &&
         createPortal(
           <div

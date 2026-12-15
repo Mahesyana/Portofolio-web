@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import '../styles/pages.css';
 
-// Daftar kemungkinan nama file foto yang ditaruh di folder public/
 const CANDIDATE_IMAGES = [
   '/avatar.jpg',
   '/avatar.png',
@@ -16,7 +15,7 @@ export default function Home() {
   const [activePhoto, setActivePhoto] = useState(null);
 
   useEffect(() => {
-    // Mengecek apakah salah satu nama file foto tersedia di folder public/
+
     let isMounted = true;
     const testImage = (index) => {
       if (index >= CANDIDATE_IMAGES.length) return;
@@ -38,8 +37,7 @@ export default function Home() {
   return (
     <div className="container">
       <div className="hero-grid">
-        
-        {/* Kolom Kiri: Sapaan, Call to Action, & Quick Highlights */}
+
         <div>
           <div className="hero-badge">
             <span className="hero-pulse-dot"></span>
@@ -69,7 +67,6 @@ export default function Home() {
             <span>⚡ React 19 + Vite 8</span>
           </div>
 
-          {/* Quick Highlights Bar */}
           <div className="hero-highlights-strip">
             <div className="highlight-item">
               <span className="highlight-number">2+</span>
@@ -88,7 +85,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Kolom Kanan: Avatar Card Kamon (Otomatis Foto jika ada di public/) */}
         <div className="avatar-card-wrapper">
           <div className="app-card avatar-card">
             <div className="avatar-circle">
@@ -108,7 +104,6 @@ export default function Home() {
             <div className="avatar-name">I Gusti Made Dwi K Mahesyana</div>
             <div className="avatar-subtitle">Siswa Kelas XI RPL</div>
 
-            {/* Stempel Merah Tradisional (Hanko) */}
             <div className="hanko-stamp" title="Stempel Nama Resmi">
               印
             </div>

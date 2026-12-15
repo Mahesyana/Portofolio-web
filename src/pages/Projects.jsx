@@ -4,7 +4,6 @@ import { PROJECTS_DATA } from '../data/projectsData';
 import ImageLightbox from '../components/ImageLightbox';
 import '../styles/pages.css';
 
-// Komponen penampil 1 gambar utama gambaran besar proyek pada kartu katalog
 function ProjectMockupBox({ project, onZoom }) {
   const [imgError, setImgError] = useState(false);
   const coverUrl = project.coverImage || project.images?.[0]?.url;
@@ -75,13 +74,12 @@ export default function Projects() {
         {PROJECTS_DATA.map((project) => (
           <div key={project.id} className="app-card project-card">
             <div>
-              {/* Preview Window Box / Mockup Gambar Otomatis dengan Fitur Zoom */}
+
               <ProjectMockupBox
                 project={project}
                 onZoom={(imgData) => setZoomedImage(imgData)}
               />
 
-              {/* Status Badge */}
               <div className="project-status-row">
                 <span
                   className={`project-status-badge ${project.statusTagClass}`}
@@ -100,11 +98,9 @@ export default function Projects() {
                 <span style={{ fontSize: '0.6875rem', opacity: 0.6 }}>{project.category}</span>
               </div>
 
-              {/* Judul & Deskripsi Singkat */}
               <h3 className="project-title">{project.title}</h3>
               <p className="project-desc">{project.shortDescription || project.description}</p>
 
-              {/* Tag Teknologi */}
               <div className="project-tech-tags">
                 {project.techStack.map((tech, idx) => (
                   <span key={idx} className="tech-tag">
@@ -114,7 +110,6 @@ export default function Projects() {
               </div>
             </div>
 
-            {/* SATU-SATUNYA TOMBOL AKSI: Mengarahkan ke Halaman Khusus Detail Proyek */}
             <div className="project-actions">
               <Link
                 to={`/projects/${project.id}`}
@@ -129,7 +124,6 @@ export default function Projects() {
         ))}
       </div>
 
-      {/* Modal Lightbox Zoom untuk Tampilan Layar Penuh Gambar Proyek */}
       <ImageLightbox image={zoomedImage} onClose={handleCloseLightbox} />
     </div>
   );

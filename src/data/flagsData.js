@@ -1,6 +1,3 @@
-// Dataset 10 Negara Terkenal Dunia (di luar Indonesia) untuk Fitur Flag Quiz
-// Berkas SVG lokal disimpan di /flags/[code].svg
-
 export const FLAGS_DATA = [
   {
     id: 'jp',

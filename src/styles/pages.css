@@ -1,9 +1,3 @@
-/* ==========================================================================
-   STYLING HALAMAN-HALAMAN UTAMA (PAGES)
-   Proyek: Web Profile Pribadi — I Gusti Made Dwi K Mahesyana
-   ========================================================================== */
-
-/* 1. HERO SECTION (HOME) */
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -144,7 +138,6 @@
   color: var(--text-muted);
 }
 
-/* Avatar Card */
 .avatar-card-wrapper {
   display: flex;
   justify-content: center;
@@ -152,7 +145,7 @@
 
 @media (max-width: 767px) {
   .avatar-card-wrapper {
-    order: -1; /* Poin 3: Menempatkan avatar foto di posisi paling atas pada layar HP */
+    order: -1;
     margin-bottom: 0.5rem;
   }
 }
@@ -260,7 +253,6 @@
   border: 2px solid rgba(255, 255, 255, 0.4);
 }
 
-/* 2. SECTION HEADINGS UMUM */
 .page-header {
   margin-bottom: 2rem;
 }
@@ -290,7 +282,6 @@
   color: var(--text-muted);
 }
 
-/* 3. ABOUT PAGE */
 .about-stats-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -343,7 +334,6 @@
   margin-bottom: 0.75rem;
 }
 
-/* 4. SKILLS PAGE */
 .skills-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -421,7 +411,6 @@
   font-weight: 700;
 }
 
-/* 5. PROJECTS PAGE */
 .projects-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -542,7 +531,6 @@
   transform: translateY(-1px);
 }
 
-/* 6. MINIGAME PAGE */
 .minigame-hub-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -589,7 +577,6 @@
   transform: scale(1.12);
 }
 
-/* 7. CONTACT PAGE */
 .contact-wrapper {
   max-width: 26rem;
   margin: 0 auto;
@@ -643,12 +630,6 @@
   text-overflow: ellipsis;
 }
 
-
-/* ==========================================================================
-   PENAMBAHAN FITUR: QUICK HIGHLIGHTS, AVATAR FOTO, & CATATAN INTEGRITAS
-   ========================================================================== */
-
-/* 1. Quick Highlights Bar (Home) */
 .hero-highlights-strip {
   display: flex;
   align-items: center;
@@ -688,7 +669,6 @@
   background-color: var(--surface-border);
 }
 
-/* 2. Avatar Photo Real (Home) */
 .avatar-photo-img {
   width: 100%;
   height: 100%;
@@ -708,7 +688,6 @@
   font-size: 3.75rem;
 }
 
-/* 3. Catatan Integritas Akademik (Skills) */
 .skills-integrity-notice {
   margin-top: 2.5rem;
   padding: 1.5rem 1.75rem;
@@ -742,7 +721,6 @@
   margin: 0;
 }
 
-/* 4. Mockup Gambar Proyek & Lightbox Zoom (Projects) */
 .project-image-preview-wrapper {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -807,7 +785,6 @@
   border-color: rgba(255, 255, 255, 0.15);
 }
 
-/* Lightbox Modal Tampilan Penuh — Efek Frosted Glass & Header Bertema */
 .project-lightbox-backdrop {
   position: fixed;
   inset: 0;
@@ -871,7 +848,6 @@
   animation: lightboxScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Header Modal dengan Aksen Crimson */
 .project-lightbox-header {
   width: 100%;
   display: flex;
@@ -921,7 +897,6 @@
   flex-shrink: 0;
 }
 
-/* Frame Gambar & Shadow Bertema */
 .project-lightbox-image-frame {
   max-width: 100%;
   max-height: 72vh;
@@ -951,7 +926,6 @@
   display: block;
 }
 
-/* Footer Modal */
 .project-lightbox-footer {
   text-align: center;
 }
@@ -1019,7 +993,6 @@
   to { transform: scale(1); opacity: 1; }
 }
 
-/* 5. Aksi Kontak: Salin & Mailto Langsung (Contact) */
 .contact-actions-group {
   display: flex;
   align-items: center;
@@ -1060,11 +1033,6 @@
   color: var(--crimson);
 }
 
-
-/* ==========================================================================
-   STYLING TAMBAHAN HALAMAN ABOUT ME (TIMELINE & PRINSIP BELAJAR)
-   ========================================================================== */
-
 .about-section-container {
   margin-top: 2.25rem;
 }
@@ -1085,7 +1053,6 @@
   color: var(--text-muted);
 }
 
-/* Timeline Layout */
 .timeline-cards-list {
   display: flex;
   flex-direction: column;
@@ -1141,7 +1108,6 @@
   margin: 0;
 }
 
-/* Core Values Grid */
 .values-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1181,12 +1147,6 @@
   margin: 0;
 }
 
-
-/* ==========================================================================
-   FLAG QUIZ (MINIGAME) STYLES
-   Fitur Interaktif Utama Tugas Besar — Tahap 4
-   ========================================================================== */
-
 .flag-quiz-wrapper {
   max-width: 48rem;
   margin: 0 auto;
@@ -1205,7 +1165,6 @@
   }
 }
 
-/* 1. Guide Screen Styles */
 .flag-guide-desc-box {
   background-color: var(--surface-secondary, rgba(161, 27, 57, 0.04));
   border: 1px solid var(--surface-border);
@@ -1289,7 +1248,6 @@
   gap: 1rem;
 }
 
-/* 2. Playing Screen Styles */
 .flag-quiz-topbar {
   display: flex;
   align-items: center;
@@ -1354,7 +1312,6 @@
   margin: 0;
 }
 
-/* Options Grid */
 .flag-options-grid {
   display: flex;
   flex-direction: column;
@@ -1416,7 +1373,6 @@
   color: #ef4444;
 }
 
-/* Locked states */
 .flag-option-btn.option-correct {
   border-color: #10b981;
   background-color: rgba(16, 185, 129, 0.12);
@@ -1434,7 +1390,6 @@
   cursor: not-allowed;
 }
 
-/* Feedback Box */
 .flag-feedback-box {
   padding: 1.25rem;
   border-radius: 1rem;
@@ -1466,7 +1421,6 @@
   margin: 0;
 }
 
-/* 3. Result Screen Styles */
 .flag-result-score-circle {
   display: inline-flex;
   align-items: baseline;
@@ -1491,11 +1445,6 @@
   font-weight: 700;
   color: var(--text-muted);
 }
-
-
-/* ==========================================================================
-   LANGUAGE TIER LIST STYLES (FITUR TAMBAHAN 2)
-   ========================================================================== */
 
 .tierlist-container {
   max-width: 52rem;
@@ -1597,7 +1546,6 @@
   padding: 0.5rem;
 }
 
-/* Kartu Bahasa Pemrograman */
 .tier-lang-card {
   display: inline-flex;
   align-items: center;
@@ -1641,7 +1589,6 @@
   color: var(--text-headline);
 }
 
-/* Pool Section */
 .tier-pool-section {
   padding: 1.25rem;
   border-radius: 1.15rem;
@@ -1671,7 +1618,6 @@
   gap: 1rem;
 }
 
-/* Quick Menu Modal untuk HP */
 .tier-quick-menu-box {
   width: 90%;
   max-width: 24rem;
@@ -1705,7 +1651,6 @@
   filter: brightness(1.05);
 }
 
-/* 404 NOT FOUND PAGE */
 .not-found-badge {
   display: inline-flex;
   align-items: center;
@@ -1719,11 +1664,6 @@
   color: var(--crimson);
 }
 
-
-
-/* ==========================================================================
-   TRANSISI HALUS ANTAR HALAMAN (PAGE TRANSITION)
-   ========================================================================== */
 @keyframes pageEnterFade {
   from {
     opacity: 0;
@@ -1739,9 +1679,6 @@
   animation: pageEnterFade 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ==========================================================================
-   HALAMAN KHUSUS DETAIL PROYEK & SLIDER MOCKUP (PROJECT DETAIL)
-   ========================================================================== */
 .project-detail-container {
   max-width: 56rem;
   margin: 0 auto;
@@ -1792,7 +1729,6 @@
   }
 }
 
-/* --- TATA LETAK 2 KOLOM (PADAT KANAN-KIRI) MINIMALISIR SCROLL --- */
 .project-detail-layout {
   display: flex;
   flex-direction: column;
@@ -1849,7 +1785,6 @@
   color: var(--crimson);
 }
 
-/* --- SLIDER MOCKUP SECTION --- */
 .project-slider-section {
   margin-bottom: 0;
 }
@@ -1912,7 +1847,6 @@
   display: block;
 }
 
-/* Animasi Geser Slide Gambar */
 @keyframes slideFromRight {
   from {
     opacity: 0;
@@ -1958,7 +1892,6 @@
   animation: slideFadeScale 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Tombol Navigasi Slider Panah */
 .slider-nav-btn {
   position: absolute;
   top: 50%;
@@ -1993,7 +1926,6 @@
   right: 0.75rem;
 }
 
-/* Dots Indikator Bar */
 .slider-dots-bar {
   position: absolute;
   bottom: 0.75rem;
@@ -2026,7 +1958,6 @@
   background-color: var(--crimson);
 }
 
-/* Caption Keterangan Slide Rapi */
 .slider-caption-box {
   margin-top: 0.65rem;
   padding: 0.65rem 0.85rem;
@@ -2048,7 +1979,6 @@
   line-height: 1.45;
 }
 
-/* --- TOMBOL AKSI TAUTAN EKSTERNAL (TEPAT DI BAWAH SLIDER) --- */
 .project-detail-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2069,7 +1999,6 @@
   border-radius: 0.75rem;
 }
 
-/* --- GRID 4 SEKSI KONTEN DETAIL (KOLOM KANAN TERSTRUKTUR & PADAT) --- */
 .project-detail-grid {
   display: flex;
   flex-direction: column;
@@ -2082,7 +2011,6 @@
   border-radius: 1rem;
 }
 
-/* PERBAIKAN HEADER KARTU (RAPAT, SEJAJAR KIRI, TANPA CELAH KOSONG) */
 .detail-card-header {
   display: flex;
   align-items: center;
@@ -2190,13 +2118,11 @@
   padding: 0.1rem 0;
 }
 
-/* Tag Produktivitas */
 .tag-productivity {
   background-color: rgba(234, 179, 8, 0.1);
   color: #ca8a04;
 }
 
-/* Skill Item List (dengan deskripsi & level) */
 .skill-items-list {
   display: flex;
   flex-direction: column;
@@ -2256,17 +2182,14 @@
   border: 1px solid rgba(14, 165, 233, 0.2);
 }
 
-/* Contact: Instagram badge */
 .contact-ig-badge {
   font-size: 1rem;
 }
 
-/* Skill card full-width (span 2 kolom di grid) */
 .skill-card-full {
   grid-column: 1 / -1;
 }
 
-/* AI Utilization body */
 .skill-ai-body {
   display: flex;
   flex-direction: column;
@@ -2280,7 +2203,6 @@
   margin: 0;
 }
 
-/* Tool Pills & Inline SVG Icons */
 .tool-pill {
   display: inline-flex;
   align-items: center;

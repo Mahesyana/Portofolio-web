@@ -3,14 +3,13 @@ import '../styles/pages.css';
 export default function About() {
   return (
     <div className="container">
-      {/* Header Halaman */}
+
       <div className="page-header">
         <div className="page-eyebrow">Perkenalan Diri</div>
         <h1 className="page-title">Tentang Saya &amp; Perjalanan Belajar</h1>
         <p className="page-subtitle">Mengenal rekam jejak belajar, pengalaman praktik industri, dan prinsip pembelajaran.</p>
       </div>
 
-      {/* 3 Kartu Sorotan Informasi */}
       <div className="about-stats-grid">
         <div className="app-card stat-card">
           <div className="stat-label">Pendidikan</div>
@@ -31,7 +30,6 @@ export default function About() {
         </div>
       </div>
 
-      {/* Bagian 1: Timeline Perjalanan Belajar (4 Fase Utuh) */}
       <div className="about-section-container">
         <div className="about-section-heading">
           <h2>Perjalanan Belajar Pemrograman</h2>
@@ -39,7 +37,7 @@ export default function About() {
         </div>
 
         <div className="timeline-cards-list">
-          {/* Fase 01: Timedoor Academy */}
+
           <div className="app-card timeline-step-card">
             <span className="timeline-badge-number">01</span>
             <div className="timeline-body">
@@ -53,7 +51,6 @@ export default function About() {
             </div>
           </div>
 
-          {/* Fase 02: Kelas X SMK */}
           <div className="app-card timeline-step-card">
             <span className="timeline-badge-number">02</span>
             <div className="timeline-body">
@@ -67,7 +64,6 @@ export default function About() {
             </div>
           </div>
 
-          {/* Fase 03: Kelas XI & PKL */}
           <div className="app-card timeline-step-card">
             <span className="timeline-badge-number">03</span>
             <div className="timeline-body">
@@ -81,7 +77,6 @@ export default function About() {
             </div>
           </div>
 
-          {/* Fase 04: Proyek Portofolio React */}
           <div className="app-card timeline-step-card">
             <span className="timeline-badge-number">04</span>
             <div className="timeline-body">
@@ -97,7 +92,6 @@ export default function About() {
         </div>
       </div>
 
-      {/* Bagian 2: Prinsip Belajar & Karakter Pribadi */}
       <div className="about-section-container">
         <div className="about-section-heading">
           <h2>Prinsip Pembelajaran &amp; Komitmen Diri</h2>

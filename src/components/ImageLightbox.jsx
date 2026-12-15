@@ -8,7 +8,6 @@ export default function ImageLightbox({ image, onClose }) {
     onCloseRef.current = onClose;
   }, [onClose]);
 
-  // Mengunci scroll halaman (desktop & mobile touch) serta mendengarkan tombol Escape
   useEffect(() => {
     if (!image) return;
 
@@ -58,7 +57,7 @@ export default function ImageLightbox({ image, onClose }) {
       </button>
 
       <div className="project-lightbox-content">
-        {/* Header Modal Beraksen Warna */}
+
         <div className="project-lightbox-header">
           <div
             className="project-lightbox-title-group"
@@ -70,7 +69,6 @@ export default function ImageLightbox({ image, onClose }) {
           </div>
         </div>
 
-        {/* Frame Gambar dengan Efek Border Glow */}
         <div
           className="project-lightbox-image-frame"
           onClick={(e) => e.stopPropagation()}
@@ -82,7 +80,6 @@ export default function ImageLightbox({ image, onClose }) {
           />
         </div>
 
-        {/* Footer Modal dengan Hint Responsif Desktop & Mobile */}
         <div className="project-lightbox-footer">
           <span className="project-lightbox-hint lightbox-hint-desktop">
             Tekan tombol <kbd className="lightbox-kbd">Esc</kbd> atau klik area luar untuk menutup

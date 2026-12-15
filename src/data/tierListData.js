@@ -1,5 +1,3 @@
-// Dataset 8 Bahasa Pemrograman & Teknologi untuk Fitur Language Tier List
-
 export const INITIAL_LANGUAGES = [
   {
     id: 'js',

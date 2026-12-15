@@ -5,13 +5,11 @@ import '../styles/pages.css';
 
 const TOTAL_ROUNDS = 5;
 
-// Fungsi pembantu untuk mengacak sesi 5 ronde baru
 function generateGameSession() {
-  // 1. Acak 10 negara dan ambil 5 negara unik untuk 5 ronde
+
   const shuffledFlags = [...FLAGS_DATA].sort(() => Math.random() - 0.5);
   const selectedRounds = shuffledFlags.slice(0, TOTAL_ROUNDS);
 
-  // 2. Untuk setiap ronde, sediakan 1 jawaban benar dan 2 pengecoh acak unik
   return selectedRounds.map(correctCountry => {
     const distractors = FLAGS_DATA
       .filter(f => f.id !== correctCountry.id)
@@ -28,25 +26,21 @@ function generateGameSession() {
 }
 
 export default function FlagQuiz() {
-  // Status Permainan: 'guide' (panduan) | 'playing' (ronde kuis) | 'result' (skor akhir)
+
   const [gameState, setGameState] = useState('guide');
-  
-  // Data sesi aktif
+
   const [questions, setQuestions] = useState([]);
   const [currentRoundIndex, setCurrentRoundIndex] = useState(0);
   const [score, setScore] = useState(0);
 
-  // Status ronde berjalan
   const [selectedOptionId, setSelectedOptionId] = useState(null);
   const [isAnswerLocked, setIsAnswerLocked] = useState(false);
   const [roundFeedback, setRoundFeedback] = useState(null);
 
-  // Otomatis kembali ke bagian atas saat berpindah layar (panduan/bermain/hasil) atau lanjut ronde
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [gameState, currentRoundIndex]);
 
-  // 1. Memulai Permainan
   const handleStartGame = () => {
     const newSession = generateGameSession();
     setQuestions(newSession);
@@ -58,9 +52,8 @@ export default function FlagQuiz() {
     setGameState('playing');
   };
 
-  // 2. Memilih Jawaban (Dilengkapi Pencegahan Spam Klik Ganda)
   const handleSelectOption = (option) => {
-    if (isAnswerLocked) return; // Kunci anti-spam
+    if (isAnswerLocked) return;
 
     setIsAnswerLocked(true);
     setSelectedOptionId(option.id);
@@ -79,7 +72,6 @@ export default function FlagQuiz() {
     });
   };
 
-  // 3. Melangkah ke Ronde Berikutnya atau Menuju Hasil Akhir
   const handleNextRound = () => {
     if (currentRoundIndex < TOTAL_ROUNDS - 1) {
       setCurrentRoundIndex((prev) => prev + 1);
@@ -91,18 +83,14 @@ export default function FlagQuiz() {
     }
   };
 
-  // Pertanyaan aktif pada ronde saat ini
   const currentQuestion = questions[currentRoundIndex];
 
   return (
     <div className="container flag-quiz-wrapper">
-      
-      {/* ============================================================== */}
-      {/* 1. TAMPILAN PANDUAN AWAL (GUIDE / WELCOME SCREEN)               */}
-      {/* ============================================================== */}
+
       {gameState === 'guide' && (
         <div className="flag-quiz-card app-card">
-          {/* Header Panduan */}
+
           <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
             <div className="page-eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
               <span>🏁</span> FITUR INTERAKTIF UTAMA
@@ -115,7 +103,6 @@ export default function FlagQuiz() {
             </p>
           </div>
 
-          {/* Kotak Deskripsi */}
           <div className="flag-guide-desc-box">
             <h2 className="flag-guide-subtitle">
               <span>📖</span> Deskripsi Permainan
@@ -125,7 +112,6 @@ export default function FlagQuiz() {
             </p>
           </div>
 
-          {/* 4 Poin Aturan & Cara Bermain */}
           <div style={{ marginTop: '1.75rem', marginBottom: '2.25rem' }}>
             <h2 className="flag-guide-subtitle" style={{ marginBottom: '1rem' }}>
               <span>⚡</span> Cara Bermain &amp; Ketentuan
@@ -166,7 +152,6 @@ export default function FlagQuiz() {
             </div>
           </div>
 
-          {/* Tombol Aksi Panduan */}
           <div className="flag-guide-actions">
             <button onClick={handleStartGame} className="btn-primary" style={{ padding: '0.85rem 2rem', fontSize: '0.95rem' }}>
               Mulai Kuis Sekarang ➔
@@ -178,13 +163,9 @@ export default function FlagQuiz() {
         </div>
       )}
 
-      {/* ============================================================== */}
-      {/* 2. TAMPILAN PERMAINAN 5 RONDE (PLAYING SCREEN)                 */}
-      {/* ============================================================== */}
       {gameState === 'playing' && currentQuestion && (
         <div className="flag-quiz-card app-card">
-          
-          {/* Bar Status Atas */}
+
           <div className="flag-quiz-topbar">
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
               <span className="project-status-badge" style={{ backgroundColor: 'var(--crimson)', color: '#ffffff' }}>
@@ -200,20 +181,18 @@ export default function FlagQuiz() {
             </div>
           </div>
 
-          {/* Bar Kemajuan (Progress Bar) */}
           <div className="flag-progress-track">
-            <div 
+            <div
               className="flag-progress-fill"
               style={{ width: `${((currentRoundIndex + 1) / TOTAL_ROUNDS) * 100}%` }}
             />
           </div>
 
-          {/* Tampilan Visual Bendera */}
           <div className="flag-display-area">
             <div className="flag-image-frame">
-              <img 
-                src={currentQuestion.correctCountry.flag} 
-                alt="Bendera Soal" 
+              <img
+                src={currentQuestion.correctCountry.flag}
+                alt="Bendera Soal"
                 className="flag-image-img"
               />
             </div>
@@ -222,10 +201,9 @@ export default function FlagQuiz() {
             </h2>
           </div>
 
-          {/* 3 Tombol Opsi Jawaban */}
           <div className="flag-options-grid">
             {currentQuestion.options.map((option, index) => {
-              const letter = String.fromCharCode(65 + index); // A, B, C
+              const letter = String.fromCharCode(65 + index);
               const isSelected = selectedOptionId === option.id;
               const isCorrectOption = option.id === currentQuestion.correctCountry.id;
 
@@ -261,7 +239,6 @@ export default function FlagQuiz() {
             })}
           </div>
 
-          {/* Kotak Umpan Balik & Tombol Lanjut (Muncul Setelah Dijawab) */}
           {isAnswerLocked && roundFeedback && (
             <div className={`flag-feedback-box ${roundFeedback.isCorrect ? 'feedback-correct' : 'feedback-wrong'}`}>
               <div className="feedback-content">
@@ -288,12 +265,9 @@ export default function FlagQuiz() {
         </div>
       )}
 
-      {/* ============================================================== */}
-      {/* 3. TAMPILAN HASIL AKHIR (RESULT SCREEN)                         */}
-      {/* ============================================================== */}
       {gameState === 'result' && (
         <div className="flag-quiz-card app-card" style={{ textAlign: 'center' }}>
-          
+
           <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>
             {score === 5 ? '🏆' : score >= 3 ? '🎖️' : '🎯'}
           </div>
@@ -311,7 +285,6 @@ export default function FlagQuiz() {
             <span className="flag-result-score-total">/ {TOTAL_ROUNDS}</span>
           </div>
 
-          {/* Pesan Evaluasi Mandiri */}
           <p style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-headline)', marginBottom: '0.5rem' }}>
             {score === 5 && 'Luar Biasa! Sempurna! Pengetahuan geografimu istimewa.'}
             {score >= 3 && score < 5 && 'Bagus Sekali! Kamu menguasai sebagian besar bendera dunia.'}
@@ -322,7 +295,6 @@ export default function FlagQuiz() {
             Akurasi kuis: <strong>{Math.round((score / TOTAL_ROUNDS) * 100)}%</strong>. Hasil ini dicatat langsung oleh state internal komponen React tanpa modul manipulasi.
           </p>
 
-          {/* Tombol Aksi Hasil */}
           <div className="flag-guide-actions" style={{ justifyContent: 'center' }}>
             <button onClick={handleStartGame} className="btn-primary" style={{ padding: '0.85rem 1.75rem' }}>
               Main Lagi ↺

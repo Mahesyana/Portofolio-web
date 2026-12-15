@@ -4,9 +4,8 @@ import './Navbar.css';
 
 export default function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false); 
+  const [isDark, setIsDark] = useState(false);
 
-   // Mengatur atribut tema di tag <html> untuk Night Mode
   useEffect(() => {
     if (isDark) {
       document.documentElement.setAttribute('data-theme', 'dark');
@@ -23,8 +22,7 @@ export default function Navbar() {
   return (
     <header className="navbar-header">
       <div className="container navbar-container">
-        
-        {/* 1. Bagian Kiri: Logo Kamon Bundar & Brand */}
+
         <NavLink to="/" className="navbar-brand" onClick={closeMobileMenu}>
           <div className="kamon-badge">
             <div className="kamon-inner">
@@ -33,7 +31,7 @@ export default function Navbar() {
           </div>
           <span>Mahesyana<span className="brand-dot">.</span></span>
         </NavLink>
-        {/* 2. Bagian Tengah: Menu Desktop Berikon */}
+
         <nav className="navbar-menu-desktop">
           <NavLink to="/" className={({ isActive }) => `nav-link-item ${isActive ? 'active' : ''}`} end>
             <svg fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -60,7 +58,7 @@ export default function Navbar() {
             Contact
           </NavLink>
         </nav>
-        {/* 3. Bagian Kanan: Saklar Tema & Tombol Hamburger Mobile */}
+
         <div className="navbar-actions">
           <button onClick={toggleTheme} className="theme-toggle-btn" aria-label="Toggle Night Mode" title="Ganti Tema">
             {isDark ? '☀️' : '🌙'}
@@ -70,7 +68,7 @@ export default function Navbar() {
           </button>
         </div>
       </div>
-      {/* 4. Menu Drawer Mobile (Tampil Hanya di Layar HP saat Dibuka) */}
+
       {isMobileOpen && (
         <div className="mobile-drawer">
           <NavLink to="/" className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`} onClick={closeMobileMenu} end>

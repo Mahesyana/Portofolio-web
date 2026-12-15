@@ -7,14 +7,18 @@ import '../styles/pages.css';
 export default function ProjectDetail() {
   const { id } = useParams();
 
+ 
   const project = PROJECTS_DATA.find((p) => p.id === id);
 
-  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
-  const [slideDirection, setSlideDirection] = useState('fade');
 
+  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState('fade'); 
+
+  
   const [zoomedImage, setZoomedImage] = useState(null);
   const handleCloseLightbox = useCallback(() => setZoomedImage(null), []);
 
+  
   if (!project) {
     return <Navigate to="/projects" replace />;
   }
@@ -22,16 +26,19 @@ export default function ProjectDetail() {
   const totalImages = project.images.length;
   const currentImage = project.images[currentSlideIndex];
 
+  
   const handleNextSlide = () => {
     setSlideDirection('next');
     setCurrentSlideIndex((prev) => (prev + 1) % totalImages);
   };
 
+  
   const handlePrevSlide = () => {
     setSlideDirection('prev');
     setCurrentSlideIndex((prev) => (prev - 1 + totalImages) % totalImages);
   };
 
+  
   const handleGoToSlide = (idx) => {
     setSlideDirection(idx > currentSlideIndex ? 'next' : 'prev');
     setCurrentSlideIndex(idx);
@@ -39,7 +46,8 @@ export default function ProjectDetail() {
 
   return (
     <div className="container project-detail-container">
-
+      
+      {/* 1. Tombol Navigasi Kembali ke Katalog Proyek */}
       <div className="project-detail-breadcrumb">
         <Link to="/projects" className="detail-back-link">
           <span>←</span>
@@ -47,12 +55,15 @@ export default function ProjectDetail() {
         </Link>
       </div>
 
+      {/* 2. Kartu Utama Halaman Detail (Layout Padat Kanan-Kiri 2 Kolom untuk Minimalisir Scroll) */}
       <div className="app-card project-detail-card">
-
+        
         <div className="project-detail-layout">
-
+          
+          {/* ================= KOLOM KIRI: Visual Mockup Slider & Quick Actions ================= */}
           <div className="project-detail-left-col">
-
+            
+            {/* Header Proyek */}
             <div className="project-detail-header">
               <div className="project-status-row">
                 <span
@@ -76,6 +87,7 @@ export default function ProjectDetail() {
               <p className="project-detail-subtitle">{project.windowSub}</p>
             </div>
 
+            
             <div className="project-slider-section">
               <div className="slider-header-info">
                 <div className="slider-label-group">
@@ -87,8 +99,10 @@ export default function ProjectDetail() {
                 </span>
               </div>
 
+              
               <div className="project-slider-frame">
-
+                
+                
                 <div
                   key={currentSlideIndex}
                   className={`project-slider-viewport ${
@@ -107,6 +121,7 @@ export default function ProjectDetail() {
                     title="Klik untuk memperbesar gambar layar penuh"
                   />
 
+                  
                   <div
                     className="project-image-zoom-overlay"
                     onClick={() => setZoomedImage(currentImage)}
@@ -120,6 +135,7 @@ export default function ProjectDetail() {
                   </div>
                 </div>
 
+                
                 {totalImages > 1 && (
                   <button
                     type="button"
@@ -131,6 +147,7 @@ export default function ProjectDetail() {
                   </button>
                 )}
 
+                
                 {totalImages > 1 && (
                   <button
                     type="button"
@@ -142,6 +159,7 @@ export default function ProjectDetail() {
                   </button>
                 )}
 
+                
                 {totalImages > 1 && (
                   <div className="slider-dots-bar">
                     {project.images.map((img, idx) => (
@@ -157,12 +175,14 @@ export default function ProjectDetail() {
                 )}
               </div>
 
+              
               <div className="slider-caption-box">
                 <h4 className="slider-caption-title">{currentImage.title}</h4>
                 <p className="slider-caption-desc">{currentImage.caption}</p>
               </div>
             </div>
 
+            
             <div className="project-detail-actions">
               <a
                 href={project.liveUrl}
@@ -192,9 +212,10 @@ export default function ProjectDetail() {
           </div>
 
           <div className="project-detail-right-col">
-
+            
             <div className="project-detail-grid">
-
+              
+              
               <div className="app-card detail-content-card">
                 <div className="detail-card-header">
                   <span className="detail-icon">📖</span>
@@ -203,6 +224,7 @@ export default function ProjectDetail() {
                 <p className="detail-text-paragraph">{project.fullDescription}</p>
               </div>
 
+              
               <div className="app-card detail-content-card">
                 <div className="detail-card-header">
                   <span className="detail-icon">⚡</span>
@@ -218,6 +240,7 @@ export default function ProjectDetail() {
                 </div>
               </div>
 
+              
               <div className="app-card detail-content-card detail-card-role">
                 <div className="detail-card-header">
                   <span className="detail-icon">👤</span>
@@ -233,6 +256,7 @@ export default function ProjectDetail() {
                 </ul>
               </div>
 
+              
               <div className="app-card detail-content-card detail-card-opinion">
                 <div className="detail-card-header">
                   <span className="detail-icon">💭</span>
@@ -251,6 +275,7 @@ export default function ProjectDetail() {
 
       </div>
 
+      
       <ImageLightbox image={zoomedImage} onClose={handleCloseLightbox} />
 
     </div>
